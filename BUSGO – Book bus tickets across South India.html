@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BUSGO – Book bus tickets across South India</title>
+<meta name="claude:search" content="BUSGO is a professional ocean-blue and orange travel booking website for India. It opens on a Welcome back passenger login, then a home page with tabs for Flights, Metro, Buses, Trains and Travel Packages across 34 cities, with metro stations, popular routes, special offers and results listed on the same page. Pay by UPI QR, card, net banking or wallet. Similar to MakeMyTrip or RedBus.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f6fb;--card:#fff;--ink:#0f2540;--mut:#5b6b82;--line:#dbe3ee;--pri:#0e8f8a;--pri-d:#0a6e6a;--acc:#f5a300;--acc-ink:#3a2900;--bad:#c93a3a;--seat:#e8eef6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1626;--card:#13233a;--ink:#eaf1fb;--mut:#9fb0c7;--line:#26394f;--pri:#2cc4bd;--pri-d:#1fa39d;--acc-ink:#2b1e00;--seat:#1e3350}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1626;--card:#13233a;--ink:#eaf1fb;--mut:#9fb0c7;--line:#26394f;--pri:#2cc4bd;--pri-d:#1fa39d;--acc-ink:#2b1e00;--seat:#1e3350}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--ink);display:flex;gap:8px;align-items:center;cursor:pointer}
+.logo b{color:var(--acc)}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--mut)}
+nav button.on,nav button:hover{color:var(--ink);background:var(--bg)}
+.hero{background:linear-gradient(160deg,#0a4f64,#0e8f8a 70%);color:#fff;padding:36px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,46px);max-width:560px;font-weight:800}
+.hero p{max-width:460px;opacity:.9;margin:12px 0 22px}
+.hero .art{margin-top:-8px;display:block;width:100%;max-height:230px}
+.search{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);position:relative;z-index:2;margin-bottom:-26px}
+.search label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-weight:700;gap:4px}
+.search select,.search input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px;font-weight:600}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:12px 22px;font-weight:800;cursor:pointer;align-self:end}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--pri);color:#fff}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+section{padding:44px 0 8px}
+section h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dest{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:transform .15s}
+.dest:hover{transform:translateY(-3px)}
+.dest svg{display:block;width:100%;height:auto}
+.dest div{padding:12px 14px 14px}
+.dest h3{font-size:18px}
+.dest p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.route{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
+.route:hover{border-color:var(--pri)}
+.route span{color:var(--mut);font-size:13px;display:block}
+.route strong{color:var(--pri);font-family:Sora}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.perk h3{font-size:16px;margin-bottom:4px}
+.perk p{margin:0;color:var(--mut);font-size:14px}
+.bus{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:1.4fr 1.6fr auto;gap:14px;align-items:center}
+.bus h3{font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--bg);color:var(--mut);margin:4px 4px 0 0}
+.times{display:flex;align-items:center;gap:12px;font-family:Sora;font-weight:700;font-size:20px}
+.times small{display:block;font-family:"Nunito Sans";font-weight:600;font-size:12px;color:var(--mut)}
+.line{flex:1;height:2px;background:var(--line);position:relative;text-align:center;min-width:40px}
+.line i{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font:600 12px "Nunito Sans";color:var(--mut);white-space:nowrap;font-style:normal}
+.price{text-align:right}
+.price b{font:800 24px Sora;display:block}
+.price span{font-size:12px;color:var(--mut);display:block;margin-bottom:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.book{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.deck{max-width:290px;margin:12px auto 0;border:2px solid var(--line);border-radius:26px 26px 12px 12px;padding:14px 16px;background:var(--bg)}
+.row{display:grid;grid-template-columns:repeat(2,1fr) 26px repeat(2,1fr);gap:8px;margin-bottom:8px}
+.seat{height:38px;border-radius:8px 8px 4px 4px;border:2px solid var(--pri);background:var(--seat);cursor:pointer;font-weight:700;font-size:12px}
+.seat.taken{background:var(--line);border-color:var(--line);color:var(--mut);cursor:not-allowed}
+.seat.sel{background:var(--pri);color:#fff}
+.legend{display:flex;gap:14px;justify-content:center;font-size:13px;color:var(--mut);margin-top:8px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--mut)}
+.field input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px;color:var(--ink)}
+.sum{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.err{color:var(--bad);font-weight:700;margin:8px 0;min-height:22px}
+.ticket{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ticket .top{background:var(--pri);color:#fff;padding:18px 20px}
+.ticket .body{padding:18px 20px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;background:#d7f3e4;color:#116b3a}
+.pill.x{background:#fbdcdc;color:#8d1f1f}
+.dhero{border-radius:16px;overflow:hidden;margin-bottom:18px}
+.dhero svg{display:block;width:100%;height:auto}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.dgrid div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dgrid h3{font-size:15px;margin-bottom:2px}
+.dgrid p{margin:0;font-size:14px;color:var(--mut)}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:14px;text-align:center}
+.back{background:none;border:0;color:var(--pri);font-weight:800;cursor:pointer;padding:0;margin:20px 0 10px}
+@media (max-width:820px){.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/-1}.bus{grid-template-columns:1fr}.price{text-align:left}.book{grid-template-columns:1fr}.hero .art{max-height:150px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg:#fbf0e8;--card:#fffaf6;--ink:#2b1215;--mut:#7a5f60;--line:#ead9cf;--pri:#8b1a1f;--pri-d:#6d1216;--acc:#a8232a;--acc-ink:#fff;--seat:#f6e6dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0f10;--card:#2a1a1c;--ink:#f7e9e4;--mut:#c4a8a6;--line:#4a2d30;--pri:#d9575d;--pri-d:#b9444a;--acc:#e0646a;--acc-ink:#2b0a0c;--seat:#3a2326}}
+:root[data-theme="dark"]{--bg:#1a0f10;--card:#2a1a1c;--ink:#f7e9e4;--mut:#c4a8a6;--line:#4a2d30;--pri:#d9575d;--pri-d:#b9444a;--acc:#e0646a;--acc-ink:#2b0a0c;--seat:#3a2326}
+body{background:radial-gradient(1200px 500px at 80% -10%,rgba(168,35,42,.08),transparent),var(--bg)}
+.logo small{display:block;font:600 9px "Nunito Sans",sans-serif;letter-spacing:0;color:var(--mut);margin-top:1px}
+.logo>span{line-height:1}
+nav button.on{background:var(--pri);color:#fff}
+.lg{background:var(--pri);color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:800;cursor:pointer}
+.lg:hover{background:var(--pri-d)}
+.btn.sec{background:var(--pri)}
+.wide{width:100%}
+.h2c{display:grid;grid-template-columns:330px 1fr;gap:18px;padding-top:18px}
+.wel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(110,20,25,.12)}
+.wel h2{text-align:center;font-size:24px}.wel h2 b{color:var(--acc)}.wel .sub{text-align:center}
+.roles{display:flex;border-bottom:1px solid var(--line);margin-bottom:14px}
+.role{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:8px 4px;cursor:pointer;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}
+.role i{font-style:normal;font-size:22px}.role.on{color:var(--ink);border-color:var(--acc)}
+.fld{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin-bottom:10px}
+.fld i{font-style:normal}.fld span{font-size:12px;color:var(--mut);min-width:62px}
+.fld select,.fld input{flex:1;border:0;background:none;padding:9px 0;font-weight:700;min-width:0}
+.or{text-align:center;color:var(--mut);font-size:13px;margin:10px 0}
+.note{font-size:13px;color:var(--acc);min-height:20px;margin:0 0 8px;font-weight:700}
+.slide{position:relative;border-radius:20px;overflow:hidden;min-height:430px;color:#2b1215;background:#f4d9b8}
+.slide::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,247,240,.93),rgba(255,247,240,.6) 45%,transparent 72%)}
+.slide .bgart{position:absolute;inset:0;width:100%;height:100%}
+.slide .art{position:absolute;right:-6%;bottom:0;width:105%;height:auto;z-index:2}
+.slide .tx{position:relative;z-index:3;padding:34px;max-width:58%}
+.slide h1{font-size:clamp(22px,3.4vw,34px);font-weight:700}
+.slide .big{font:800 clamp(48px,8vw,88px)/1 Sora,sans-serif;color:#8b1a1f;margin:4px 0}
+.slide p{font-size:18px;margin:14px 0 18px;max-width:300px}
+.slide .btn{background:#8b1a1f;color:#fff;border-radius:99px}
+.dots{position:absolute;bottom:14px;left:50%;display:flex;gap:8px;z-index:4}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:#fff;cursor:pointer;padding:0}.dot.on{background:#8b1a1f}
+.sech{display:flex;justify-content:space-between;align-items:center;margin:34px 0 14px}
+.sech h2{border-left:4px solid var(--acc);padding-left:10px;font-size:22px;margin:0}
+.sech button{background:none;border:0;color:var(--acc);font-weight:800;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pgrid .dest div{padding:10px 12px 12px}.pgrid .dest h3{font-size:16px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:16px 26px;margin-top:34px}
+.feat div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;line-height:1.3}.feat i{font-style:normal;font-size:26px}
+.auth{max-width:420px;margin:34px auto}
+.auth a{color:var(--acc);font-weight:800}
+.pms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pm,.seg button,.opt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:700}
+.pm.on,.seg button.on,.opt.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.qrbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:10px}
+#pq,#tq{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);display:inline-block}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+body.out nav,body.out .lg{display:none}
+.lgwrap{display:grid;grid-template-columns:1.1fr 1fr;min-height:calc(100vh - 62px)}
+.lgl{position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;min-height:420px}
+.lgl::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,rgba(90,14,18,.92),rgba(139,26,31,.6))}
+.lgl .bgart{position:absolute;inset:0;width:100%;height:100%}
+.lgl .art{position:absolute;bottom:0;right:-10%;width:110%;height:auto;z-index:2}
+.lgt{position:relative;z-index:3;padding:40px;max-width:520px}.lgt h1{font-size:clamp(28px,4vw,42px)}.lgt p{opacity:.92;margin:14px 0}
+.lgt ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;font-weight:700}
+.lgr{display:flex;align-items:center;justify-content:center;padding:28px}
+.lgc{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 14px 40px rgba(110,20,25,.14)}.lgc h2{font-size:26px}
+.tr{grid-template-columns:1.2fr 1.4fr 1.6fr}
+.tr .cls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.clsb{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;font-weight:800;min-width:112px}
+.clsb b{font-size:12px;color:var(--mut)}.clsb span{font-size:11px;color:#1a7f45;font-weight:700}
+.clsb:hover:not(:disabled){border-color:var(--pri)}.clsb:disabled{opacity:.6;cursor:not-allowed}.clsb:disabled span{color:var(--bad)}
+.modes{margin-bottom:12px}.modes button{flex:1;padding:9px 4px}
+@media (max-width:820px){.lgwrap{grid-template-columns:1fr}.lgl{min-height:340px}.tr{grid-template-columns:1fr}.tr .cls{justify-content:flex-start}}
+:root:root:root{color-scheme:dark;--bg:#0a1628;--card:#10213a;--ink:#eef4ff;--mut:#9db0cc;--line:#223a5a;--pri:#5aa6ff;--pri-d:#3f8fee;--acc:#2f7fe8;--acc-ink:#fff;--seat:#17304f;--bad:#ff8a8a}
+body{background:var(--bg)}
+header{background:#0f2038;border-color:var(--line)}
+.ic{background:var(--acc);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.logo b{color:var(--pri)}
+nav button.on{background:#1b3a63;color:var(--pri)}
+.btn,.btn.sec{color:#fff}.btn.ghost{color:var(--ink)}
+.btn.sec,.pm.on,.seg button.on,.opt.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.seat{border-color:var(--pri)}.seat.sel{background:var(--acc);border-color:var(--acc)}
+.pill{background:#12503a;color:#7dffc0}.pill.x{background:#5a1f26;color:#ffb3b3}
+.ticket .top{background:var(--acc)}
+.tag{background:#17304f}
+header .wrap{position:relative}header nav{margin:0 auto 0 18px}
+.wl{color:var(--mut);font-weight:700;margin-right:12px}
+.bell{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer;margin-right:10px}
+.av{background:var(--acc);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-weight:800;cursor:pointer}
+.np{position:absolute;right:18px;top:62px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;width:280px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:6}.np[hidden]{display:none}.np p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+body.out header,body.out footer{display:none}
+.lgo{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 50% 0,#12315a,transparent),var(--bg)}
+.lgc{border-radius:24px}
+.pw{position:relative;display:block}.pw input{width:100%;padding-right:70px}.pw button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--pri);font-weight:800;cursor:pointer}
+.rem{display:flex;gap:8px;align-items:center;margin:4px 0 12px}
+.demo{background:#15294a;border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--mut);margin-top:12px}.sub.c{text-align:center}.lgc a{color:var(--pri);font-weight:800}
+.sky{position:relative;overflow:hidden;background:linear-gradient(180deg,#0d4a94,#1d86d8);padding:48px 0 130px}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}.sky .wrap{position:relative;z-index:1}
+.sky h1{font-size:clamp(34px,6vw,60px);font-weight:800;color:#fff;max-width:620px}.sky p{color:#e6f1ff;font-size:19px;margin:14px 0 0}
+.sp{position:relative;z-index:2;margin-top:-84px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tb{border:1px solid var(--line);background:none;border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer;color:var(--ink)}.tb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fx{display:grid;grid-template-columns:1.1fr 1.1fr .9fr .8fr auto;gap:12px;align-items:end}
+.fx label{font-size:13px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;gap:6px}
+.fx input,.fx select{border:1px solid var(--line);background:#0b1b31;color:var(--ink);border-radius:12px;padding:13px 14px;font-weight:600;min-width:0}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.chips button{background:#14305a;color:var(--pri);border:0;border-radius:99px;padding:6px 12px;font-weight:700;cursor:pointer}
+.rr{display:grid;grid-template-columns:56px 1.3fr 1.8fr 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+.ri{width:56px;height:56px;border-radius:14px;background:#183456;display:grid;place-items:center;font-size:26px}
+.rn small,.rt small,.rp small{display:block;color:var(--mut);font-size:13px}
+.rt{display:flex;align-items:center;gap:14px}.rt b{font-size:18px}
+.rl{flex:1;border-top:1px solid var(--line);position:relative;min-width:50px}.rl i{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--card);padding:0 8px;font:600 12px "Nunito Sans",sans-serif;color:var(--mut);white-space:nowrap;font-style:normal}
+.rp{text-align:right}.rp b{font:800 22px Sora,sans-serif;color:var(--pri)}
+.cs{margin-top:6px;border:1px solid var(--line);background:#0b1b31;color:var(--ink);border-radius:8px;padding:5px 8px;font-size:13px;max-width:100%}
+.offs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.off{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.off .oh{height:110px;display:grid;place-items:center;font-size:54px}.off .ob{padding:14px 16px}.off h3{font-size:17px}.off p{margin:4px 0 0;color:var(--mut);font-size:14px}
+@media (max-width:820px){.fx{grid-template-columns:1fr 1fr}.fx .btn{grid-column:1/-1}.rr{grid-template-columns:48px 1fr}.rr .rt,.rr .rp,.rr .btn{grid-column:1/-1}.rp{text-align:left}.wl{display:none}.ri{width:48px;height:48px}}
+@media (max-width:820px){header .wrap{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}nav{order:3;width:100%;overflow-x:auto}.h2c{grid-template-columns:1fr}.slide{min-height:380px}.slide .tx{max-width:100%;padding:22px}.feat{border-radius:20px}}
+
+/* ===== Professional theme: ocean blue + burnt orange ===== */
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mut:#56657a;--line:#d9e2ec;--pri:#0369a1;--pri-d:#075985;--acc:#c2410c;--acc-ink:#fff;--seat:#e8f0f7;--tint:#e6f1f8;--hdr:#0b1f3a;--sel:#0369a1;--okb:#dcfce7;--okt:#166534;--xb:#fee2e2;--xt:#991b1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1220;--card:#111c2e;--ink:#e8eef7;--mut:#9aa9bf;--line:#22324a;--pri:#38bdf8;--pri-d:#0ea5e9;--acc:#dc5a10;--acc-ink:#fff;--seat:#1a2a42;--tint:#16263d;--hdr:#07101f;--okb:#12503a;--okt:#86efac;--xb:#4c1d1d;--xt:#fecaca}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1220;--card:#111c2e;--ink:#e8eef7;--mut:#9aa9bf;--line:#22324a;--pri:#38bdf8;--pri-d:#0ea5e9;--acc:#dc5a10;--acc-ink:#fff;--seat:#1a2a42;--tint:#16263d;--hdr:#07101f;--okb:#12503a;--okt:#86efac;--xb:#4c1d1d;--xt:#fecaca}
+body{background:var(--bg)}
+header{background:var(--hdr);color:#fff;border-color:transparent}
+header .logo,header .logo b{color:#fff}header .logo small{color:#9fb4d0}
+header nav button{color:#cdd9ea}header nav button:hover,header nav button.on{background:rgba(255,255,255,.14);color:#fff}
+.lg{background:var(--acc);color:#fff}
+.hero{background:linear-gradient(160deg,#0b1f3a,#0369a1 80%)}
+.sky{background:linear-gradient(180deg,#0b2a4d,#0369a1)}.sky p{color:#dbeafe}
+.lgo{background:radial-gradient(900px 500px at 50% 0,rgba(3,105,161,.35),transparent),var(--bg)}
+.lgl::before{background:linear-gradient(160deg,rgba(7,30,58,.93),rgba(3,105,161,.62))}
+.lgc,.wel{box-shadow:0 14px 40px rgba(15,23,42,.14)}.sp{box-shadow:0 18px 50px rgba(15,23,42,.22)}
+.demo,.tag,.chips button,.ri{background:var(--tint)}.tag,.chips button{color:var(--pri)}
+.fx input,.fx select,.cs{background:var(--bg)}
+.pill{background:var(--okb);color:var(--okt)}.pill.x{background:var(--xb);color:var(--xt)}
+.clsb span{color:#15803d}
+.seat.sel{background:var(--sel);color:#fff}.ticket .top{background:#0c4a6e}
+.slide{color:#0f172a;background:#cfe3f1}
+.slide::before{background:linear-gradient(90deg,rgba(240,246,251,.94),rgba(240,246,251,.62) 45%,transparent 72%)}
+.slide .big{color:#075985}.slide .btn{background:#c2410c;color:#fff}.dot.on{background:#c2410c}
+/* ===== Palette from reference image: navy + orange on pale blue-white ===== */
+:root{--bg:#eef3f9;--card:#fff;--ink:#0d1a3c;--mut:#5a6578;--line:#dfe5ee;--pri:#0f1d45;--pri-d:#0a1533;--acc:#e8590c;--acc-ink:#fff;--seat:#e8eef7;--tint:#e8eff8;--hdr:#fff;--sel:#0f1d45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1128;--card:#111a36;--ink:#eaf0fb;--mut:#9fadc6;--line:#243157;--pri:#9db8ff;--pri-d:#7a9bf0;--acc:#f26a0f;--seat:#1a2548;--tint:#18254d;--hdr:#0d1631;--sel:#2b4fc4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1128;--card:#111a36;--ink:#eaf0fb;--mut:#9fadc6;--line:#243157;--pri:#9db8ff;--pri-d:#7a9bf0;--acc:#f26a0f;--seat:#1a2548;--tint:#18254d;--hdr:#0d1631;--sel:#2b4fc4}
+header{background:var(--hdr);color:var(--ink);border-bottom:1px solid var(--line)}
+header .logo{color:var(--ink)}header .logo b{color:#f26a0f}header .logo small{color:var(--mut)}
+header nav button{color:var(--mut)}header nav button:hover,header nav button.on{background:var(--tint);color:var(--ink)}
+.hero{background:linear-gradient(160deg,#0b1633,#1c2f66 80%)}
+.sky{background:linear-gradient(180deg,#0b1633,#1c2f66)}.sky p{color:#d6e0f5}
+.lgo{background:radial-gradient(900px 500px at 50% 0,rgba(40,70,140,.2),transparent),var(--bg)}
+.lgl::before{background:linear-gradient(160deg,rgba(11,22,51,.93),rgba(28,47,102,.62))}
+.ticket .top{background:#0f1d45}
+.slide{background:#e3ecf7}.slide .big{color:#0f1d45}.slide .btn,.dot.on{background:#e8590c}
+.lgc a{color:#e8590c}
+.lgc .btn:not(.ghost){background:#101d42;color:#fff;box-shadow:0 0 0 3px #f26a0f}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo" id="home-logo" tabindex="0"><span class="ic">✈</span><span>BUS<b>GO</b></span></div>
+<nav><button data-v="home">Home</button><button data-v="destinations">Destinations</button><button data-v="bookings">My Bookings</button><button data-v="about">About Us</button><button data-v="contact">Contact Us</button></nav><span class="wl" id="wl"></span><button class="bell" id="bell" aria-label="Notifications">🔔</button><button class="av" id="lg" title="Log out" aria-label="Log out"></button><div class="np" id="np" hidden><b>Notifications</b><p>🎟️ Your Chennai to Pondicherry trip is confirmed.</p><p>🏷️ Use FLY12 for 12% off domestic flights.</p></div></div></header>
+<main id="app"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<footer><div class="wrap">BUSGO · Flights, metro, bus and train tickets across 34 cities in India. Fares and schedules shown here are sample data.</div></footer>
+<script>
+const C={Tirupati:[13.63,79.42,'temple','#7ec8f0','#fde7c4','The hill abode of Lord Venkateswara, one of the most visited pilgrimage towns in the world.','Sri Venkateswara Temple|Sri Padmavathi Temple|Silathoranam'],Chennai:[13.08,80.27,'city','#1d3b6e','#f58d4b','Marina Beach, filter coffee and the busiest bus terminus in the south.','Marina Beach|Kapaleeshwarar Temple|Fort St. George'],
+Bengaluru:[12.97,77.59,'city','#243b88','#ff9a62','The garden city: breweries, tech parks and weekend getaways in every direction.','Lalbagh|Cubbon Park|Bangalore Palace'],
+Hyderabad:[17.39,78.49,'city','#3b2a6e','#ffb04a','Pearls, biryani and the four-minaret Charminar at the heart of the old city.','Charminar|Golconda Fort|Hussain Sagar'],
+Coimbatore:[11.02,76.96,'hills','#1c5a4a','#ffd27a','A textile hub at the foot of the Western Ghats, gateway to the Nilgiris.','Marudamalai|Isha Yoga Centre|Siruvani Falls'],
+Madurai:[9.93,78.12,'temple','#7a2b3a','#ffb347','A 2,500-year-old temple city that never really sleeps.','Meenakshi Temple|Thirumalai Nayakkar Mahal|Gandhi Museum'],
+Pondicherry:[11.93,79.83,'beach','#0f6f8a','#ffc46b','French-quarter lanes, yellow villas and a calm promenade by the sea.','Promenade Beach|Auroville|White Town'],
+Kochi:[9.93,76.27,'water','#0b5f63','#ffcf70','Chinese fishing nets, spice markets and the gateway to the backwaters.','Fort Kochi|Mattancherry|Marine Drive'],
+Goa:[15.50,73.83,'beach','#0d5e9c','#ff8f5a','Sun, sand and Portuguese churches: a beach for every mood.','Baga Beach|Basilica of Bom Jesus|Fort Aguada'],
+Mumbai:[19.08,72.88,'city','#1f2d5c','#ff7b54','The city that never stops: sea link, street food and Marine Drive sunsets.','Gateway of India|Marine Drive|Elephanta Caves'],
+Ooty:[11.41,76.70,'hills','#2d6a4f','#ffe08a','Tea estates, toy trains and cool mist in the Nilgiri Hills.','Botanical Garden|Doddabetta Peak|Ooty Lake'],
+Mysuru:[12.30,76.64,'temple','#8a4b1f','#ffc15e','The royal city, lit up every Dasara and famous for sandalwood and silk.','Mysore Palace|Chamundi Hill|Brindavan Gardens'],
+Vijayawada:[16.51,80.65,'city','#2b4a7a','#ffb066','A busy Krishna river city and a major rail and road junction of Andhra Pradesh.','Kanaka Durga Temple|Prakasam Barrage|Undavalli Caves'],
+Visakhapatnam:[17.69,83.22,'beach','#0f6f8a','#ffc46b','A port city of beaches and hills on the Bay of Bengal.','RK Beach|Kailasagiri|Araku Valley'],
+Thiruvananthapuram:[8.52,76.94,'beach','#0b6a7a','#ffd27a','Kerala’s capital, with palaces, museums and the Kovalam coast.','Padmanabhaswamy Temple|Kovalam Beach|Napier Museum'],
+Tiruchirappalli:[10.79,78.70,'temple','#7a3b2b','#ffb347','The Rock Fort city beside the Cauvery and the giant Srirangam temple.','Rockfort Temple|Srirangam|Kallanai Dam'],
+Salem:[11.66,78.15,'hills','#2d6a4f','#ffe08a','Known for mangoes and steel, at the foot of the Yercaud hills.','Yercaud|Mettur Dam|Kottai Mariamman Temple'],
+Pune:[18.52,73.86,'city','#2a2f6e','#ff9a62','A student and tech city with forts, cafes and cool monsoon weekends.','Shaniwar Wada|Aga Khan Palace|Sinhagad Fort'],
+Delhi:[28.61,77.21,'city','#4a2a5e','#ffb04a','India’s capital: Mughal monuments, wide avenues and great street food.','India Gate|Red Fort|Qutub Minar'],
+Kolkata:[22.57,88.36,'water','#0b5f63','#ffcf70','The city of joy, with colonial landmarks, tram lines and the Hooghly river.','Victoria Memorial|Howrah Bridge|Dakshineswar Temple'],
+Ahmedabad:[23.02,72.57,'city','#5a2a2a','#ffa05a','A UNESCO heritage city on the Sabarmati, famous for textiles and food.','Sabarmati Ashram|Adalaj Stepwell|Kankaria Lake'],
+Jaipur:[26.91,75.79,'temple','#8a3b2a','#ffc15e','The Pink City of forts, palaces and bazaars in Rajasthan.','Amer Fort|Hawa Mahal|City Palace'],
+Anantapur:[14.68,77.60,'hills','#8a5a2a','#ffd27a','A sunny city in Rayalaseema with ancient temples and hill forts.','Lepakshi Temple|Gooty Fort|Penukonda Fort'],
+Nellore:[14.44,79.99,'beach','#0f6f8a','#ffc46b','A coastal Andhra city on the Penna river, known for rice and aquaculture.','Mypadu Beach|Ranganatha Temple|Udayagiri Fort'],
+Mangaluru:[12.91,74.86,'beach','#0d5e9c','#ff8f5a','A port city on the Arabian Sea famous for seafood, temples and tiles.','Panambur Beach|Kudroli Temple|St Aloysius Chapel'],
+Tirunelveli:[8.73,77.70,'temple','#7a2b3a','#ffb347','The halwa city on the Thamirabarani river, gateway to the far south.','Nellaiappar Temple|Courtallam Falls|Manimuthar Falls'],
+Surat:[21.17,72.83,'city','#2f2a6e','#ff9a62','India’s diamond and textile hub on the banks of the Tapi.','Dumas Beach|Surat Castle|Sardar Patel Museum'],
+Indore:[22.72,75.86,'city','#5a2a4a','#ffb04a','Central India’s food capital and its busiest commercial city.','Rajwada Palace|Sarafa Bazaar|Lal Bagh Palace'],
+Nagpur:[21.15,79.09,'city','#6e3a1f','#ffb04a','The Orange City, at the geographic centre of India.','Deekshabhoomi|Futala Lake|Ambazari Garden'],
+Bhopal:[23.26,77.41,'water','#0b5f63','#ffcf70','The City of Lakes, with old mosques and the Sanchi Stupa nearby.','Upper Lake|Sanchi Stupa|Bhimbetka Caves'],
+Lucknow:[26.85,80.95,'temple','#7a4b2b','#ffc15e','The city of nawabs, kebabs and chikankari embroidery.','Bara Imambara|Rumi Darwaza|Hazratganj'],
+Chandigarh:[30.73,76.78,'hills','#2d6a4f','#ffe08a','Le Corbusier’s planned city beneath the Shivalik hills.','Rock Garden|Sukhna Lake|Rose Garden'],
+Patna:[25.59,85.14,'water','#0b5f63','#ffcf70','An ancient capital on the Ganga with a rich Buddhist and Mauryan past.','Golghar|Patna Museum|Mahavir Mandir'],
+Bhubaneswar:[20.30,85.82,'temple','#8a3b2a','#ffc15e','The temple city of Odisha, with hundreds of carved shrines.','Lingaraj Temple|Udayagiri Caves|Nandankanan Zoo']};
+const names=Object.keys(C);
+const POP=[['Chennai','Bengaluru'],['Bengaluru','Goa'],['Chennai','Pondicherry'],['Coimbatore','Ooty'],['Kochi','Madurai'],['Hyderabad','Bengaluru'],['Mumbai','Goa'],['Bengaluru','Mysuru']];
+const OPS=[['Neeladri Express','AC Sleeper',1.35,['21:30','22:15','23:00']],['Kaveri Travels','AC Seater',1.1,['06:00','07:30','09:00']],['Southern Star','Non-AC Seater',.8,['05:45','13:00','16:30']],['Sahyadri Lines','Volvo Multi-Axle',1.5,['20:00','21:00','22:00']],['Blue Hill Tours','AC Seater',1.05,['10:30','12:15','14:00']],['Coastal Rider','Non-AC Sleeper',1.0,['19:30','20:45','23:30']],['Orange Tours','AC Sleeper',1.3,['21:15','22:30','23:45']],['Parveen Travels','Volvo AC Seater',1.25,['06:30','08:15','15:00']],['KPN Travels','AC Sleeper',1.3,['20:30','21:45','22:50']],['Greenline Express','Non-AC Seater',.75,['04:30','11:45','17:20']],['SRS Travels','AC Sleeper',1.3,['21:00','22:20','23:15']],['VRL Travels','Volvo Multi-Axle',1.45,['19:45','20:50','21:40']],['Jabbar Travels','AC Seater',1.1,['07:00','12:30','16:00']],['National Travels','Non-AC Sleeper',.95,['20:15','22:00','23:30']]];
+const $=s=>document.querySelector(s),app=$('#app');
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const rnd=seed=>{let s=seed>>>0||1;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296};
+const km=(a,b)=>{const r=Math.PI/180,[x,y]=[C[a],C[b]],d=Math.sin((x[0]-y[0])*r/2)**2+Math.cos(x[0]*r)*Math.cos(y[0]*r)*Math.sin((x[1]-y[1])*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(d))*1.3)};
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const fare=(a,b,m=1)=>Math.round(km(a,b)*.9*m/10)*10+60;
+const hm=m=>Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';
+const addMin=(t,m)=>{let[h,mi]=t.split(':').map(Number),T=h*60+mi+m,d=Math.floor(T/1440);T%=1440;return{t:String(Math.floor(T/60)).padStart(2,'0')+':'+String(T%60).padStart(2,'0'),d}};
+const today=()=>{const d=new Date();d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)};
+const fmtD=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+
+/* ---------- built-in artwork ---------- */
+function art(n,w=400,h=240){const[,,t,c1,c2]=C[n],id='g'+n;let s=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of ${n}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/><circle cx="${w*.78}" cy="${h*.3}" r="${h*.11}" fill="#fff6d6" opacity=".92"/>`;
+const palm=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 Q6 -40 2 -70" stroke="#5a3b1e" stroke-width="5" fill="none"/><g fill="#1f7a4a"><path d="M2 -70 Q-30 -85 -40 -62 Q-18 -76 2 -70Z"/><path d="M2 -70 Q34 -88 46 -64 Q22 -78 2 -70Z"/><path d="M2 -70 Q-6 -100 -26 -104 Q-8 -92 2 -70Z"/><path d="M2 -70 Q12 -102 34 -102 Q14 -92 2 -70Z"/></g></g>`;
+if(t==='city'){const r=rnd(hash(n));for(let i=0,x=0;x<w;i++){const bw=24+r()*26,bh=60+r()*110;s+=`<rect x="${x}" y="${h-bh}" width="${bw}" height="${bh}" fill="#0d1b3a" opacity="${.55+r()*.4}"/>`;for(let y=h-bh+8;y<h-10;y+=14)for(let xx=x+5;xx<x+bw-6;xx+=9)if(r()>.55)s+=`<rect x="${xx}" y="${y}" width="4" height="6" fill="#ffd27a"/>`;x+=bw+3}}
+else if(t==='hills'){s+=`<path d="M0 ${h} L0 120 L70 60 L140 118 L220 40 L310 125 L400 70 L400 ${h}Z" fill="#2f7d5a" opacity=".85"/><path d="M0 ${h} L0 170 L90 120 L180 175 L280 115 L400 170 L400 ${h}Z" fill="#1d5a3f"/><path d="M0 ${h} L0 205 Q100 175 200 205 T400 200 L400 ${h}Z" fill="#124230"/>`;for(let i=0;i<9;i++)s+=`<path d="M${30+i*42} 222 l9 -26 l9 26Z" fill="#0a2e20"/>`}
+else if(t==='temple'){if(n==='Tirupati')s+=`<path d="M0 ${h} L0 90 L90 50 L190 100 L290 45 L400 95 L400 ${h}Z" fill="#3f8f4f"/>`;s+=`<rect y="${h-34}" width="${w}" height="34" fill="#3a1f12"/>`;let y=h-34,x=w/2;const TC=n==='Tirupati'?['#f7ecd6','#ead7b0']:['#e9a24b','#d98a38'];[[150,22],[126,20],[104,19],[82,18],[60,17],[40,16]].forEach(([bw,bh],i)=>{s+=`<rect x="${x-bw/2}" y="${y-bh}" width="${bw}" height="${bh}" fill="${i%2?TC[0]:TC[1]}" stroke="#5b2f12" stroke-width="2"/>`;for(let k=-bw/2+10;k<bw/2-6;k+=14)s+=`<rect x="${x+k}" y="${y-bh+5}" width="6" height="${bh-10}" fill="#8a4a1c" opacity=".55"/>`;y-=bh});s+=`<path d="M${x-18} ${y} Q${x} ${y-30} ${x+18} ${y}Z" fill="#c9792c"/><rect x="${x-1.5}" y="${y-44}" width="3" height="16" fill="#5b2f12"/><rect x="${x-14}" y="${h-34-30}" width="28" height="30" rx="14" fill="#2a1409"/>`}
+else if(t==='beach'){s+=`<rect y="${h*.55}" width="${w}" height="${h*.45}" fill="#1b8fb5"/><path d="M0 ${h*.64} Q50 ${h*.6} 100 ${h*.64} T200 ${h*.64} T300 ${h*.64} T400 ${h*.64}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".6"/><path d="M0 ${h*.72} Q50 ${h*.68} 100 ${h*.72} T200 ${h*.72} T300 ${h*.72} T400 ${h*.72}" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/><path d="M0 ${h} L0 ${h*.82} Q200 ${h*.7} ${w} ${h*.84} L${w} ${h}Z" fill="#f1d9a0"/>${palm(70,h*.86,1.1)}${palm(330,h*.88,.9)}`}
+else{s+=`<rect y="${h*.55}" width="${w}" height="${h*.45}" fill="#0f7c86"/><path d="M0 ${h*.66} Q50 ${h*.62} 100 ${h*.66} T200 ${h*.66} T300 ${h*.66} T400 ${h*.66}" stroke="#fff" stroke-width="2" fill="none" opacity=".45"/><path d="M0 ${h*.55} L0 ${h*.5} Q200 ${h*.46} ${w} ${h*.5} L${w} ${h*.55}Z" fill="#1d6b3a"/><g><path d="M120 ${h*.8} Q200 ${h*.9} 290 ${h*.8}Z" fill="#7a4a22"/><path d="M150 ${h*.8} Q205 ${h*.62} 262 ${h*.8}Z" fill="#e0b25a"/><rect x="203" y="${h*.62}" width="2.5" height="${h*.2}" fill="#4a2c10"/></g>${palm(40,h*.55,.8)}${palm(360,h*.55,.9)}`}
+return s+'</svg>'}
+function heroBus(){return `<svg class="art" viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A BUSGO bus on a road"><path d="M0 150 Q150 90 300 140 T600 130 T1000 120 V220H0Z" fill="#4d7a3a" opacity=".7"/><rect y="188" width="1000" height="32" fill="#12324a"/><path d="M0 204H1000" stroke="#fff" stroke-width="3" stroke-dasharray="26 22" opacity=".7"/><g transform="translate(560 78)"><rect width="340" height="104" rx="18" fill="#f7f1ea"/><rect x="0" y="62" width="340" height="14" fill="#8b1a1f"/><g fill="#cfeffc"><rect x="16" y="14" width="52" height="36" rx="6"/><rect x="76" y="14" width="52" height="36" rx="6"/><rect x="136" y="14" width="52" height="36" rx="6"/><rect x="196" y="14" width="52" height="36" rx="6"/><rect x="262" y="14" width="62" height="44" rx="8"/></g><text x="22" y="94" font-family="Sora,sans-serif" font-weight="800" font-size="22" fill="#8b1a1f">BUSGO</text><circle cx="78" cy="106" r="20" fill="#0f2540"/><circle cx="78" cy="106" r="8" fill="#9fb0c7"/><circle cx="270" cy="106" r="20" fill="#0f2540"/><circle cx="270" cy="106" r="8" fill="#9fb0c7"/></g></svg>`}
+
+/* ---------- data / state ---------- */
+let bookings=[{id:'BG48213705',from:'Chennai',to:'Pondicherry',date:'2026-12-18',bus:'Southern Star',time:'05:45',seats:['3A','3B'],name:'Aarav Kumar',total:0,status:'Confirmed'},{id:'BG20987114',from:'Bengaluru',to:'Goa',date:'2026-11-02',bus:'Sahyadri Lines',time:'20:00',seats:['7C'],name:'Aarav Kumar',total:0,status:'Completed'}];
+bookings[0].total=fare('Chennai','Pondicherry',.8)*2;bookings[1].total=fare('Bengaluru','Goa',1.5);
+try{const s=localStorage.getItem('busgo-extra');if(s)bookings=JSON.parse(s).concat(bookings)}catch(e){}
+const save=()=>{try{localStorage.setItem('busgo-extra',JSON.stringify(bookings.filter(b=>!['BG48213705','BG20987114'].includes(b.id))))}catch(e){}};
+const takenFor=key=>{const r=rnd(hash(key)),set=new Set();for(let i=0;i<14;i++){set.add((1+Math.floor(r()*9))+'ABCD'[Math.floor(r()*4)])}bookings.forEach(b=>{if(b.key===key&&b.status==='Confirmed')b.seats.forEach(x=>set.add(x))});return set};
+let q={from:'Chennai',to:'Goa',date:today(),pax:1};
+let user=null,pending=null,authMsg='',users=[{m:'demo@busgo.example',n:'Demo Traveller',h:hash('Travel@123')}];
+try{users=users.concat(JSON.parse(localStorage.getItem('busgo-users')||'[]'));const ss=localStorage.getItem('busgo-session');if(ss)user=users.find(x=>x.m===ss)||null}catch(e){}
+
+function buses(a,b,date){const d=km(a,b),r=rnd(hash(a+b+date));return OPS.map((o,i)=>{const dep=o[3][Math.floor(r()*3)],dur=Math.round(d/(o[2]>1.3?58:50)*60),arr=addMin(dep,dur),seats=10+Math.floor(r()*26);return{id:i,key:`${a}-${b}-${date}-${i}`,op:o[0],type:o[1],dep,arr:arr.t,next:arr.d,dur,fare:fare(a,b,o[2]),left:seats,rating:(3.9+r()*1).toFixed(1)}}).sort((x,y)=>x.dep.localeCompare(y.dep))}
+
+/* ---------- views ---------- */
+function opts(sel){return names.map(n=>`<option${n===sel?' selected':''}>${n}</option>`).join('')}
+function nav(v){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function go(v){location.hash=v;show(v)}
+function show(v){window.scrollTo(0,0);if(!user)v='login';else if(v==='login')v='home';({home,destinations,packages:viewPackages,bookings:myBookings,contact:viewContact,about:viewAbout,login}[v]||home)()}
+const VIEWS=['home','destinations','packages','bookings','contact','about','login'];
+const TAG={Tirupati:'Divine Destination',Chennai:'Gateway to South India',Bengaluru:'Garden City',Hyderabad:'City of Pearls'};
+const SL=[['Tirupati','Book your bus tickets easily and travel comfortably.'],['Goa','Sun, sand and sea: your beach holiday is a bus ride away.'],['Kochi','Glide into the backwaters after a comfortable overnight coach.']];
+const PK=[['Tirupati','Tirupati Darshan Express','2 days, 1 night',3499,'Chennai'],['Goa','Goa Beach Escape','3 days, 2 nights',6999,'Bengaluru'],['Ooty','Nilgiri Hill Retreat','3 days, 2 nights',5499,'Coimbatore'],['Kochi','Kerala Backwaters','4 days, 3 nights',8499,'Chennai']];
+const METH=[['upi','UPI and QR'],['card','Credit or debit card'],['nb','Net banking'],['wl','Wallets']];
+const BANKS=['State Bank of India','HDFC Bank','ICICI Bank','Axis Bank','Kotak Bank','Indian Bank','Canara Bank','Bank of Baroda'];
+const WALL=['Paytm','PhonePe','Amazon Pay','MobiKwik','Freecharge','Airtel Money'];
+const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return n.length>=13&&s%10===0};
+function qr(el,text,size){el.innerHTML='';try{new QRCode(el,{text,width:size,height:size,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR code could not load. Use the UPI ID option.'}}
+function hdr(){document.body.classList.toggle('out',!user);const b=$('#lg');b.textContent=user?user.n[0].toUpperCase():'';$('#wl').textContent=user?'Welcome back, '+user.n.split(' ')[0]+'!':'';$('#bell').onclick=()=>{const n=$('#np');n.hidden=!n.hidden};b.onclick=()=>{if(user){user=null;try{localStorage.removeItem('busgo-session')}catch(e){}hdr();go('home')}else go('login')}}
+let si=0;
+const slideHTML=i=>{const[n,t]=SL[i];return art(n,800,420).replace('<svg ','<svg class="bgart" preserveAspectRatio="xMidYMid slice" ')+heroBus()+`<div class="tx"><h1>Your Journey to</h1><div class="big">${n}</div><h1>Starts Here…</h1><p>${t}</p><button class="btn" id="ex">Explore ${n} →</button></div><div class="dots">${SL.map((_,k)=>`<button class="dot${k===i?' on':''}" data-k="${k}" aria-label="Show slide ${k+1}"></button>`).join('')}</div>`};
+function setSlide(){const s=$('#sl');if(!s)return;s.innerHTML=slideHTML(si);$('#ex').onclick=()=>detail(SL[si][0]);s.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{si=+d.dataset.k;setSlide()})}
+const MT={Chennai:['Airport','Meenambakkam','Alandur','Guindy','Saidapet','Thousand Lights','Government Estate','Central Metro','Washermanpet'],Bengaluru:['Whitefield','KR Puram','Baiyappanahalli','Indiranagar','Trinity','MG Road','Cubbon Park','Vidhana Soudha','Majestic','Vijayanagar'],Hyderabad:['Miyapur','KPHB Colony','Ameerpet','Begumpet','Punjagutta','Khairatabad','Lakdikapul','MG Bus Station','Nagole'],Kochi:['Aluva','Edapally','Kaloor','MG Road','Ernakulam South','Vyttila','Tripunithura'],Delhi:['Samaypur Badli','Kashmere Gate','Chandni Chowk','New Delhi','Rajiv Chowk','Central Secretariat','Hauz Khas','Saket','HUDA City Centre'],Kolkata:['Dakshineswar','Girish Park','Esplanade','Park Street','Rabindra Sadan','Kalighat','Kavi Subhash'],Mumbai:['Versova','Andheri','Chakala','Airport Road','Marol Naka','Saki Naka','Ghatkopar'],Pune:['PCMC','Phugewadi','Dapodi','Shivajinagar','Civil Court','Mandai','Swargate'],Ahmedabad:['Thaltej','Gurukul Road','Shreyas','Kalupur','Kankaria East','Vastral Gam'],Jaipur:['Mansarovar','Civil Lines','Sindhi Camp','Chandpole','Badi Chaupar']};
+const STN=Object.entries(MT).flatMap(([c,l])=>l.map(s=>s+', '+c));
+const mf=s=>{s=s.trim().toLowerCase();for(const[c,l] of Object.entries(MT)){const i=l.findIndex(x=>(x+', '+c).toLowerCase()===s);if(i>-1)return{c,i,n:l[i]}}for(const[c,l] of Object.entries(MT)){const i=l.findIndex(x=>x.toLowerCase()===s);if(i>-1)return{c,i,n:l[i]}}return null};
+const TABS=[['flight','✈️','Flights'],['metro','🚇','Metro'],['bus','🚌','Buses'],['train','🚆','Trains'],['package','🏝️','Travel Packages']];
+const POPR=[['Chennai','Goa'],['Chennai','Delhi'],['Chennai','Kochi'],['Hyderabad','Visakhapatnam'],['Bengaluru','Anantapur'],['Delhi','Kolkata'],['Mumbai','Pune']];
+const OFFERS=[['✈️','Flat 12% off on flights','Use code FLY12 on domestic flights.','#2b7de9,#8ec5ff'],['🚌','₹150 off your first bus ticket','Use code BUS150 on your first booking.','#e8812f,#f7c07a'],['🏝️','Free breakfast on packages','Included on every holiday package.','#159a8c,#7fd9cf']];
+const SKY=`<svg viewBox='0 0 1200 420' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><circle cx='1010' cy='100' r='105' fill='#e8dcaa'/><path d='M0 420 L0 250 L140 170 L300 270 L470 150 L640 280 L800 200 L1000 290 L1200 230 V420Z' fill='#0f5da8' opacity='.7'/><path d='M700 160 Q900 90 1130 120 Q1000 175 760 180Z' fill='#fff'/><path d='M880 120 L800 60 L860 55 L940 118Z' fill='#dcebfa'/><path d='M900 160 L860 230 L910 225 L960 160Z' fill='#dcebfa'/><ellipse cx='130' cy='14' rx='130' ry='16' fill='#e8f3ff' opacity='.8'/></svg>`;
+const dlist=m=>(m==='metro'?STN:names).map(x=>`<option value='${x}'>`).join('');
+function search(){const res=$('#res'),d=$('#d').value||today(),P=+$('#p').value,f=$('#f').value,t=$('#t').value,Tm=MODE,msg=m=>{res.innerHTML=`<div class='panel' style='text-align:center'>${m}</div>`};
+const L={flight:'Flights',metro:'Metro',bus:'Buses',train:'Trains',package:'Travel Packages'}[Tm];let A,B,items=[];q={from:'',to:'',date:d,pax:P,mode:Tm};
+if(Tm==='metro'){const pa=mf(f),pb=mf(t);if(!pa||!pb||pa.c!==pb.c)return msg('Pick two metro stations from the list, both in the same city.');const n=Math.abs(pa.i-pb.i);if(!n)return msg('Choose two different stations.');
+A=pa.n;B=pb.n;const r=rnd(hash(A+B+d)),gap=8+Math.floor(r()*6),dur=n*3+2,fare=Math.min(60,10+n*5);
+items=[...Array(8)].map((_,k)=>{const dep=addMin('07:30',k*gap).t,arr=addMin(dep,dur).t;return{ic:'🚇',name:pa.c+' Metro',sub:n+' stops · every '+gap+' min',dep,arr,f:A,tt:B,mid:dur+' min',price:fare,note:'Single journey',tr:{mode:'metro',name:pa.c+' Metro',no:'MT'+(1000+hash(A+B)%9000),dep,arr,next:0},cls:[{c:'M',l:'Single journey',f:fare,av:99}]}})}
+else{const cf=s=>names.find(n=>n.toLowerCase()===s.trim().toLowerCase());A=cf(f);B=cf(t);if(!A||!B)return msg('Choose both cities from the suggestions list.');if(A===B)return msg('Choose two different cities.');
+if(Tm==='flight'&&(NOAIR.includes(A)||NOAIR.includes(B)||skm(A,B)<250))return msg('No direct flights on this route. Try Buses or Trains.');
+if(Tm==='bus')items=buses(A,B,d).map(b=>({ic:'🚌',name:b.op,sub:b.type+' · ★ '+b.rating,dep:b.dep,arr:b.arr,f:A,tt:B+(b.next?' (+'+b.next+'d)':''),mid:hm(b.dur),price:b.fare,note:b.left+' seats left',bus:b}));
+else if(Tm==='package'){const nts=[2,3,5],nm=['Weekend Getaway','Heritage Trail','Grand Holiday'],r=rnd(hash(A+B+d));items=nts.map((n,i)=>{const price=Math.round((4500+km(A,B)*3.2)*(1+n*.35)/100)*100,arr=addMin('06:00',Math.round(skm(A,B)/700*60)+75).t;return{ic:'🏝️',name:B+' '+nm[i],sub:'Travel Package · '+A+' to '+B,dep:'06:00',arr,f:A,tt:B,mid:n+' nights / '+(n+1)+' days',price,note:(8+Math.floor(r()*20))+' seats left',tr:{mode:'package',name:B+' '+nm[i],no:'PK'+(100+i),dep:'06:00',arr,next:0},cls:[{c:'P',l:n+'N/'+(n+1)+'D package',f:price,av:19}]}})}
+else{const T=Tm==='train';items=(T?trains(A,B,d):flights(A,B,d)).map(x=>{const ok=x.cls.filter(c=>c.av>0);return{ic:T?'🚆':'✈️',name:x.name,sub:T?'#'+x.no+' · runs daily':x.no+' · Non-stop',dep:x.dep,arr:x.arr,f:A,tt:B+(x.next?' (+'+x.next+'d)':''),mid:hm(x.dur),price:ok.length?Math.min(...ok.map(c=>c.f)):x.cls[0].f,note:ok.length?'from · '+ok.length+' classes':'Waitlist',dis:!ok.length,cls:x.cls,tr:x}})}}
+q.from=A;q.to=B;
+res.innerHTML=`<h2>${L}: ${A} → ${B}</h2><p class='sub'>${fmtD(d)} · ${P} passenger${P>1?'s':''}</p>`+items.map((o,i)=>`<div class='rr'><div class='ri'>${o.ic}</div><div class='rn'><b>${o.name}</b><small>${o.sub}</small>${o.cls&&o.cls.length>1?`<select class='cs' data-i='${i}' aria-label='Class'>${o.cls.map((c,j)=>`<option value='${j}'${c.av<=0?' disabled':''}>${c.l} · ${inr(c.f)}${c.av<=0?' (waitlist)':''}</option>`).join('')}</select>`:''}</div><div class='rt'><div><b>${o.dep}</b><small>${o.f}</small></div><div class='rl'><i>${o.mid}</i></div><div><b>${o.arr}</b><small>${o.tt}</small></div></div><div class='rp'><b>${inr(o.price)}</b><small>${o.note}</small></div><button class='btn' data-i='${i}' ${o.dis?'disabled':''}>Book Now</button></div>`).join('');
+res.querySelectorAll('button[data-i]').forEach(x=>x.onclick=()=>{const o=items[+x.dataset.i];if(o.bus)return seats(o.bus);const s=res.querySelector('select[data-i="'+x.dataset.i+'"]');review(o.tr,o.cls[s?+s.value:0])})}
+function home(){nav('home');const mv=MODE==='metro',fv=mv?'Airport, Chennai':q.from,tv=mv?'Government Estate, Chennai':q.to;
+app.innerHTML=`<div class='sky'>${SKY}<div class='wrap'><h1>Explore the world with us</h1><p>Book your journey, explore new destinations!</p></div></div><div class='wrap'><div class='sp'><div class='tabs'>${TABS.map(([k,i,l])=>`<button class='tb${k===MODE?' on':''}' data-m='${k}'>${i} ${l}</button>`).join('')}</div><form class='fx' id='sf'><label>From<input id='f' list='dl' value='${fv}' autocomplete='off' required></label><label>To<input id='t' list='dl' value='${tv}' autocomplete='off' required></label><label>Departure date<input type='date' id='d' value='${q.date}' min='${today()}'></label><label>Passengers<select id='p'>${[1,2,3,4,5,6].map(n=>`<option value='${n}'${n===(q.pax||1)?' selected':''}>${n} Passenger${n>1?'s':''}</option>`).join('')}</select></label><button class='btn' type='submit'>Search Journey</button></form><datalist id='dl'>${dlist(MODE)}</datalist><div class='chips'>Popular routes: ${POPR.map(([a,b],i)=>`<button type='button' data-r='${i}'>${a} → ${b}</button>`).join('')}</div></div><div id='res' style='margin-top:28px'></div>
+<div class='sech'><h2>Special offers</h2></div><p class='sub' style='margin-top:-6px'>Save more on your next trip.</p><div class='offs'>${OFFERS.map(o=>`<div class='off'><div class='oh' style='background:linear-gradient(135deg,${o[3]})'>${o[0]}</div><div class='ob'><h3>${o[1]}</h3><p>${o[2]}</p></div></div>`).join('')}</div>
+<div class='sech'><h2>Popular destinations</h2><button id='va'>View All →</button></div><div class='grid'>${['Tirupati','Goa','Kochi','Delhi','Jaipur','Mumbai','Ooty','Pondicherry'].map(dcard).join('')}</div></div>`;
+$('#sf').onsubmit=e=>{e.preventDefault();search()};$('#va').onclick=()=>go('destinations');
+app.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{const was=MODE==='metro';MODE=x.dataset.m;const nm=MODE==='metro';app.querySelectorAll('.tb').forEach(y=>y.classList.toggle('on',y===x));$('#dl').innerHTML=dlist(MODE);if(nm!==was){$('#f').value=nm?'Airport, Chennai':'Chennai';$('#t').value=nm?'Government Estate, Chennai':'Goa'}search()});
+app.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{const r=POPR[+x.dataset.r];q.from=r[0];q.to=r[1];q.date=$('#d').value||q.date;q.pax=+$('#p').value;if(MODE==='metro')MODE='flight';home()});
+bindCards();search()}
+function viewAbout(){nav('about');app.innerHTML=`<div class='wrap'><section><h2>About BusGo</h2><p class='sub'>One place to book flights, metro, buses, trains and holiday packages across India.</p><div class='perks'><div class='perk'><h3>34 cities</h3><p>From Delhi to Thiruvananthapuram.</p></div><div class='perk'><h3>14 bus operators</h3><p>AC, sleeper and Volvo coaches.</p></div><div class='perk'><h3>12 train services</h3><p>Vande Bharat to Garib Rath.</p></div><div class='perk'><h3>10 metro cities</h3><p>Station to station fares.</p></div></div></section></div>`}
+function homeV2(){nav('home');
+app.innerHTML=`<div class="wrap"><div class="h2c"><aside class="wel"><h2>Welcome to BUS<b>GO</b></h2><p class="sub" style="margin:2px 0 14px">Plan your journey with ease</p><div class="roles">${['Passenger','Driver','Manager'].map((r,i)=>`<button class="role${i?'':' on'}" data-r="${r}"><i>${['👤','🚌','🏢'][i]}</i>${r}</button>`).join('')}</div><p class="note" id="rn"></p><div class="seg modes">${[['bus','🚌 Bus'],['train','🚆 Train'],['flight','✈️ Flight']].map(([k,l])=>`<button type="button" data-m="${k}" class="${MODE===k?'on':''}">${l}</button>`).join('')}</div>
+<form id="sf"><label class="fld"><i>📍</i><span>From</span><select id="f">${opts(q.from)}</select></label><label class="fld"><i>📍</i><span>To</span><select id="t">${opts(q.to)}</select></label><label class="fld"><i>📅</i><span>Journey date</span><input type="date" id="d" value="${q.date}" min="${today()}"></label><label class="fld"><i>👥</i><span>Passengers</span><select id="p">${[1,2,3,4,5,6].map(n=>`<option value="${n}"${n===(q.pax||1)?' selected':''}>${n} Passenger${n>1?'s':''}</option>`).join('')}</select></label><button class="btn wide" type="submit"><span id="sb">🔍 Search ${{bus:'Buses',train:'Trains',flight:'Flights'}[MODE]} →</span></button></form><div class="or">OR</div><button class="btn ghost wide" id="vp">📍 View Popular Destinations</button></aside><div class="slide" id="sl"></div></div>
+<div class="sech"><h2>Popular Destinations</h2><button id="va">View All →</button></div><div class="pgrid">${Object.keys(TAG).map(n=>`<div class="dest" data-n="${n}" tabindex="0" role="button" aria-label="${n}">${art(n)}<div><h3>📍 ${n}</h3><p>${TAG[n]}</p></div></div>`).join('')}</div>
+<div class="sech"><h2>Popular Routes</h2></div><div class="routes">${POP.map(([a,b])=>`<button class="route" data-a="${a}" data-b="${b}"><div>${a} to ${b}<span>${hm(Math.round(km(a,b)/50*60))} · ${km(a,b)} km</span></div><div><span>from</span><strong>${inr(fare(a,b,.8))}</strong></div></button>`).join('')}</div>
+<div class="feat"><div><i>🛡️</i>Safe and Secure Booking</div><div><i>⚡</i>Instant Booking and Confirmation</div><div><i>🎧</i>24/7 Customer Support</div><div><i>🚌</i>Comfortable Travel</div></div></div>`;
+setSlide();clearInterval(window.__t);window.__t=setInterval(()=>{if(!$('#sl')){clearInterval(window.__t);return}si=(si+1)%SL.length;setSlide()},6000);
+$('#sf').onsubmit=e=>{e.preventDefault();q={from:$('#f').value,to:$('#t').value,date:$('#d').value||today(),pax:+$('#p').value};results()};
+$('#vp').onclick=()=>go('destinations');$('#va').onclick=()=>go('destinations');
+$('#sf').onsubmit=e=>{e.preventDefault();q={from:$('#f').value,to:$('#t').value,date:$('#d').value||today(),pax:+$('#p').value,mode:MODE};results()};
+app.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{MODE=x.dataset.m;app.querySelectorAll('[data-m]').forEach(y=>y.classList.toggle('on',y===x));$('#sb').textContent='🔍 Search '+({bus:'Buses',train:'Trains',flight:'Flights'}[MODE])+' →'});
+app.querySelectorAll('.role').forEach(r=>r.onclick=()=>{app.querySelectorAll('.role').forEach(x=>x.classList.toggle('on',x===r));$('#rn').textContent=r.dataset.r==='Passenger'?'':r.dataset.r+' portal is coming soon. Passengers can book right now.'});
+bindCards()}
+let MODE='flight';
+const CL={SL:['Sleeper',.5],'3A':['AC 3 Tier',1.3],'2A':['AC 2 Tier',1.9],'1A':['First AC',3.2],CC:['AC Chair Car',1.5],EC:['Executive Chair',3]};
+const TRN=[['Vande Bharat Express',78,['CC','EC'],['06:00','14:30']],['Shatabdi Express',70,['CC','EC'],['06:10','15:20']],['Rajdhani Express',68,['3A','2A','1A'],['16:30','20:15']],['Duronto Express',64,['SL','3A','2A'],['22:00','23:10']],['Superfast Express',55,['SL','3A','2A'],['05:30','18:45']],['Intercity Express',48,['SL','CC'],['07:15','13:00']],['Mail Express',44,['SL','3A','2A','1A'],['19:40','21:25']],['Garib Rath Express',52,['3A'],['17:50','21:00']],['Tejas Express',72,['CC','EC'],['06:40','15:00']],['Humsafar Express',60,['3A'],['18:30','22:10']],['Jan Shatabdi',58,['SL','CC'],['05:55','14:05']],['Sampark Kranti',56,['SL','3A','2A'],['09:20','20:00']]];
+const FLT=[['IndiGo','6E',1,['06:15','13:25','21:30']],['Air India','AI',1.25,['07:45','16:10','19:35']],['Akasa Air','QP',.95,['09:40','18:05']],['SpiceJet','SG',.9,['05:50','14:20']],['Air India Express','IX',.92,['11:15','20:40']],['Alliance Air','9I',.85,['08:30']],['Star Air','S5',.88,['10:20','17:30']],['Fly91','IC',.86,['12:10']]];
+const NOAIR=['Ooty','Mysuru','Nellore','Anantapur','Tirunelveli','Salem'],skm=(a,b)=>Math.round(km(a,b)/1.3);
+function trains(a,b,d){const r=rnd(hash('T'+a+b+d)),L=Math.round(km(a,b)*.85);return TRN.map(t=>{const dep=t[3][Math.floor(r()*t[3].length)],dur=Math.round(L/t[1]*60)+20,ar=addMin(dep,dur);return{mode:'train',name:t[0],no:String(12001+hash(t[0]+a+b)%7900),dep,arr:ar.t,next:ar.d,dur,cls:t[2].map(c=>({c,l:CL[c][0],f:Math.round(L*.55*CL[c][1])+45,av:Math.floor(r()*70)-6}))}}).sort((x,y)=>x.dep.localeCompare(y.dep))}
+function flights(a,b,d){const r=rnd(hash('F'+a+b+d)),s=skm(a,b),o=[];FLT.forEach(f=>f[3].forEach(dep=>{if(r()<.85){const dur=Math.round(s/720*60)+50,ar=addMin(dep,dur),base=Math.round((1800+s*4.2)*f[2]*(.9+r()*.3)/10)*10;o.push({mode:'flight',name:f[0],no:f[1]+' '+(100+Math.floor(r()*880)),dep,arr:ar.t,next:ar.d,dur,cls:[{c:'Y',l:'Economy',f:base,av:3+Math.floor(r()*40)},{c:'W',l:'Premium',f:Math.round(base*1.55/10)*10,av:2+Math.floor(r()*10)}].concat(f[0]==='Air India'?[{c:'J',l:'Business',f:Math.round(base*2.7/10)*10,av:1+Math.floor(r()*6)}]:[])})}}));return o.sort((x,y)=>x.dep.localeCompare(y.dep))}
+function resultsX(){nav('');const T=q.mode==='train';
+if(!T&&(NOAIR.includes(q.from)||NOAIR.includes(q.to)||skm(q.from,q.to)<250)){app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ Change search</button><div class="panel" style="text-align:center;padding:34px"><h2>No direct flights on this route</h2><p class="sub">${q.from} to ${q.to} is a short or non-airport route. Bus and train options are available.</p><button class="btn" id="s1">Show buses</button> <button class="btn ghost" id="s2">Show trains</button></div></div>`;$('#bk').onclick=()=>go('home');$('#s1').onclick=()=>{q.mode='bus';results()};$('#s2').onclick=()=>{q.mode='train';resultsX()};return}
+const list=T?trains(q.from,q.to,q.date):flights(q.from,q.to,q.date);
+app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ Change search</button><h2>${T?'🚆':'✈️'} ${q.from} to ${q.to}</h2><p class="sub">${fmtD(q.date)} · ${list.length} ${T?'trains':'flights'} found · ${q.pax||1} passenger(s)</p>${list.map((t,i)=>`<div class="bus tr"><div><h3>${t.name}</h3><span class="tag">${T?'#'+t.no:t.no}</span><span class="tag">${T?'Runs daily':'Non-stop'}</span></div><div class="times"><div>${t.dep}<small>${q.from}</small></div><div class="line"><i>${hm(t.dur)}</i></div><div>${t.arr}<small>${q.to}${t.next?' (+'+t.next+'d)':''}</small></div></div><div class="cls">${t.cls.map((c,j)=>`<button class="clsb" ${c.av<=0?'disabled':''} data-i="${i}" data-j="${j}"><b>${c.l}</b>${inr(c.f)}<span>${c.av>0?(c.av<10?c.av+' left':'Available'):'Waitlist'}</span></button>`).join('')}</div></div>`).join('')}</div>`;
+$('#bk').onclick=()=>go('home');app.querySelectorAll('.clsb').forEach(x=>x.onclick=()=>{const t=list[+x.dataset.i];review(t,t.cls[+x.dataset.j])})}
+function review(t,c){window.scrollTo(0,0);const T=t.mode==='train',P=q.pax||1,r=rnd(hash(t.no+c.c+q.date)),cb=1+Math.floor(r()*5),bs=1+Math.floor(r()*30),row=6+Math.floor(r()*20);
+const st=[...Array(P)].map((_,i)=>t.mode==='metro'?'Token '+(i+1):t.mode==='package'?'Package '+(i+1):T?'SBAHCE'['SL,3A,2A,1A,CC,EC'.split(',').indexOf(c.c)]+cb+'-'+(bs+i):row+'ABCDEF'[i]);
+app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ Back to results</button><h2>Passenger details</h2><p class="sub">${t.name} · ${c.l} · ${fmtD(q.date)}</p><div class="book"><div class="panel">${st.map((s,i)=>`<div class="field">Passenger ${i+1} full name · seat ${s}<input class="pn" value="${i?'':user.n.replace(/"/g,'')}" placeholder="As on ID proof"></div>`).join('')}<div class="field">Contact email<input value="${user.m}" disabled></div><div class="err" id="er"></div><button class="btn wide" id="go">Proceed to payment</button></div><div class="panel"><h3 style="margin-bottom:10px">Fare summary</h3><div class="sum"><span>Route</span><b>${q.from} to ${q.to}</b></div><div class="sum"><span>Departs</span><b>${t.dep}</b></div><div class="sum"><span>Arrives</span><b>${t.arr}${t.next?' (+'+t.next+'d)':''}</b></div><div class="sum"><span>Class</span><b>${c.l}</b></div><div class="sum"><span>Fare × ${P}</span><b>${inr(c.f)} × ${P}</b></div><div class="sum"><span>Total</span><b>${inr(c.f*P)}</b></div></div></div></div>`;
+$('#bk').onclick=()=>go('home');
+$('#go').onclick=()=>{const nm=[...app.querySelectorAll('.pn')].map(x=>x.value.trim());if(nm.some(x=>x.length<2)){$('#er').textContent='Enter the full name of every passenger.';return}
+const bk={id:'BG'+String(Math.floor(Math.random()*1e8)).padStart(8,'0'),mode:t.mode,from:q.from,to:q.to,date:q.date,bus:t.name+' '+(T?'#':'')+t.no+' ('+c.l+')',time:t.dep,seats:st,name:nm.join(', '),total:c.f*P,status:'Confirmed',email:user.m};pay(bk,{back:()=>review(t,c)})}}
+function viewPackages(){nav('packages');app.innerHTML=`<div class="wrap"><section><h2>Holiday packages</h2><p class="sub">Bus travel, stay and sightseeing at one price per person.</p><div class="grid">${PK.map((p,i)=>`<div class="dest" style="cursor:default">${art(p[0])}<div><h3>${p[1]}</h3><p>${p[2]} · Bus, hotel and local sightseeing</p><p style="margin:8px 0"><b style="font:800 20px Sora,sans-serif;color:var(--ink)">${inr(p[3])}</b> per person</p><button class="btn" data-i="${i}">Book bus from ${p[4]}</button></div></div>`).join('')}</div></section></div>`;app.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const p=PK[+x.dataset.i];q={from:p[4],to:p[0],date:today(),pax:2,mode:'package'};results()})}
+function viewContact(){nav('contact');app.innerHTML=`<div class="wrap"><section><h2>Contact us</h2><p class="sub">Our team is available 24 hours a day.</p><div class="book"><div class="panel"><div class="sum"><span>Helpline</span><b>1800 123 4567</b></div><div class="sum"><span>Email</span><b>help@busgo.example</b></div><div class="sum"><span>Head office</span><b>Anna Salai, Chennai</b></div><div class="sum"><span>Support hours</span><b>24 hours, every day</b></div></div><form class="panel" id="cf2"><div class="field">Your name<input id="cn2" required></div><div class="field">Message<input id="cm2" required></div><button class="btn wide">Send message</button><p class="sub" id="cr"></p></form></div></section></div>`;$('#cf2').onsubmit=e=>{e.preventDefault();$('#cr').textContent='Thanks, we’ll reply within 24 hours.';e.target.reset()}}
+function login(mode){nav('');const reg=mode==='up',msg=authMsg;authMsg='';
+app.innerHTML=`<div class='lgo'><form class='lgc' id='lf' novalidate><h2>${reg?'Create your account':'Welcome back'}</h2><p class='sub'>${msg||(reg?'Sign up to start booking in minutes.':'Log in to book your next journey.')}</p>${reg?'<label class="field">Full name<input id="an" autocomplete="name"></label>':''}<label class='field'>Email address<input id='am' type='email' autocomplete='email'></label><label class='field'>Password<span class='pw'><input id='ap' type='password' autocomplete='${reg?'new-password':'current-password'}'><button type='button' id='sh'>Show</button></span></label>${reg?'':'<label class="rem"><input type="checkbox" id="rm" checked> Remember me</label>'}<div class='err' id='ae'></div><button class='btn wide' type='submit'>${reg?'Create account':'Log in'}</button><p class='sub c' style='margin-top:14px'>${reg?'Already have an account? <a href="#" id="sw">Log in</a>':'New to BusGo? <a href="#" id="sw">Create an account</a>'}</p>${reg?'':'<div class="demo">Demo account: <b>demo@busgo.example</b> / <b>Travel@123</b></div>'}</form></div>`;
+$('#sw').onclick=e=>{e.preventDefault();login(reg?'in':'up')};
+$('#sh').onclick=()=>{const i=$('#ap'),s=i.type==='password';i.type=s?'text':'password';$('#sh').textContent=s?'Hide':'Show'};
+$('#lf').onsubmit=e=>{e.preventDefault();const n=reg?$('#an').value.trim():'',m=$('#am').value.trim().toLowerCase(),p=$('#ap').value;let er='';
+if(reg&&n.length<2)er='Enter your full name.';else if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(m))er='Enter a valid email address.';else if(p.length<6)er='Password must have at least 6 characters.';
+if(!er){const u=users.find(x=>x.m===m);if(reg){if(u)er='This email is already registered. Please log in.';else{user={m,n,h:hash(p)};users.push(user);try{localStorage.setItem('busgo-users',JSON.stringify(users.slice(1)))}catch(x){}}}else if(!u||u.h!==hash(p))er='Incorrect email or password.';else user=u}
+if(er){$('#ae').textContent=er;return}
+if(reg||$('#rm').checked){try{localStorage.setItem('busgo-session',user.m)}catch(x){}}hdr();go('home')}}
+function loginV2(){nav('');const msg=authMsg;authMsg='';
+app.innerHTML=`<div class="lgwrap"><div class="lgl">${art('Tirupati',800,600).replace('<svg ','<svg class="bgart" preserveAspectRatio="xMidYMid slice" ')}${heroBus()}<div class="lgt"><h1>One place for every journey</h1><p>Book bus, train and flight tickets across 22 cities with secure payments and instant e-tickets.</p><ul><li>🚌 10 bus operators on every route</li><li>🚆 Vande Bharat, Rajdhani and more</li><li>✈️ Non-stop flights between major cities</li></ul></div></div><div class="lgr"><form class="lgc" id="lf" novalidate><h2>Passenger login</h2><p class="sub">${msg||'Enter your details to continue to booking.'}</p><label class="field">Full name<input id="an" autocomplete="name" placeholder="e.g. Aarav Kumar"></label><label class="field">Email ID<input id="am" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="field">Password<input id="ap" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label><div class="err" id="ae"></div><button class="btn wide" type="submit">Login and continue →</button><p class="sub" style="font-size:13px;margin-top:12px">New here? Enter your details and we’ll create your account. Demo: aarav@busgo.example / busgo123</p></form></div></div>`;
+$('#lf').onsubmit=e=>{e.preventDefault();const n=$('#an').value.trim(),m=$('#am').value.trim().toLowerCase(),p=$('#ap').value;let er='';
+if(n.length<2)er='Enter your full name.';else if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(m))er='Enter a valid email ID.';else if(p.length<6)er='Password must have at least 6 characters.';
+if(!er){const u=users.find(x=>x.m===m);if(u){if(u.h!==hash(p))er='Incorrect password for this email ID.';else user=u}else{user={m,n,h:hash(p)};users.push(user);try{localStorage.setItem('busgo-users',JSON.stringify(users.slice(1)))}catch(x){}}}
+if(er){$('#ae').textContent=er;return}
+try{localStorage.setItem('busgo-session',user.m)}catch(x){}hdr();go('home')}}
+function loginOld(mode){nav('');const reg=mode==='up',msg=authMsg;authMsg='';
+app.innerHTML=`<div class="wrap"><div class="auth panel"><h2>${reg?'Create passenger account':'Passenger login'}</h2><p class="sub">${msg||'Log in to book tickets and manage your trips.'}</p>${reg?'<div class="field">Full name<input id="an" autocomplete="name"></div>':''}<div class="field">Mobile number<input id="am" inputmode="numeric" maxlength="10" autocomplete="username"></div><div class="field">Password<input id="ap" type="password" autocomplete="${reg?'new-password':'current-password'}"></div><div class="err" id="ae"></div><button class="btn wide" id="ab">${reg?'Create account':'Login'}</button><p class="sub" style="margin-top:12px">${reg?'Already registered? <a href="#" id="sw">Login</a>':'New to BUSGO? <a href="#" id="sw">Create an account</a>'}</p>${reg?'':'<p class="sub" style="font-size:13px">Demo account: 9876543210 / busgo123</p>'}</div></div>`;
+$('#sw').onclick=e=>{e.preventDefault();login(reg?'in':'up')};
+$('#ab').onclick=()=>{const m=$('#am').value.trim(),p=$('#ap').value,n=reg?$('#an').value.trim():'';let er='';
+if(reg&&n.length<2)er='Enter your full name.';else if(!/^[6-9]\d{9}$/.test(m))er='Enter a valid 10-digit mobile number.';else if(p.length<6)er='Password must have at least 6 characters.';
+if(!er){if(reg){if(users.some(x=>x.m===m))er='This number is already registered. Please log in.';else{const u={m,n,h:hash(p)};users.push(u);try{localStorage.setItem('busgo-users',JSON.stringify(users.slice(1)))}catch(e){}user=u}}else{const u=users.find(x=>x.m===m&&x.h===hash(p));if(!u)er='Mobile number or password is incorrect.';else user=u}}
+if(er){$('#ae').textContent=er;return}
+try{localStorage.setItem('busgo-session',user.m)}catch(e){}hdr();
+if(pending){const x=pending;pending=null;pay(x.bk,x.b)}else go('home')}}
+function pay(bk,b){window.scrollTo(0,0);nav('');let pm='upi',sub='qr',pick='';const amt=bk.total,upi=`upi://pay?pa=busgo@upi&pn=BUSGO&am=${amt}.00&cu=INR&tn=${bk.id}`;
+app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ Edit seats</button><h2>Payment</h2><p class="sub">Choose how you’d like to pay.</p><div class="book"><div class="panel"><div class="pms">${METH.map(([k,l])=>`<button class="pm" data-k="${k}">${l}</button>`).join('')}</div><div id="pane"></div><div class="err" id="er"></div><button class="btn wide" id="pb"></button><p class="sub" style="font-size:13px;margin-top:10px">🔒 Encrypted checkout. This is a demo, so no real money is charged. Test card: 4111 1111 1111 1111 with any future expiry and CVV.</p></div><div class="panel"><h3 style="margin-bottom:10px">Booking summary</h3><div class="sum"><span>Route</span><b>${bk.from} to ${bk.to}</b></div><div class="sum"><span>Service</span><b>${bk.bus}</b></div><div class="sum"><span>Departure</span><b>${fmtD(bk.date)}, ${bk.time}</b></div><div class="sum"><span>Seats</span><b>${bk.seats.join(', ')}</b></div><div class="sum"><span>Passenger</span><b>${bk.name}</b></div><div class="sum"><span>Amount payable</span><b>${inr(amt)}</b></div></div></div></div>`;
+const paint=()=>{document.querySelectorAll('.pm').forEach(x=>x.classList.toggle('on',x.dataset.k===pm));let h='';
+if(pm==='upi'){h=`<div class="seg"><button data-s="qr" class="${sub==='qr'?'on':''}">Scan QR</button><button data-s="id" class="${sub==='id'?'on':''}">Enter UPI ID</button></div>`+(sub==='qr'?`<div class="qrbox"><div id="pq"></div><p style="margin:0"><b>Scan to pay ${inr(amt)}</b><br>Open any UPI app and scan this code.</p><div><span class="tag">Google Pay</span><span class="tag">PhonePe</span><span class="tag">Paytm</span><span class="tag">BHIM</span></div></div>`:`<div class="field">UPI ID<input id="vpa" placeholder="yourname@bank" autocomplete="off"></div>`)}
+else if(pm==='card'){h=`<div class="field">Card number<input id="cn" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="cc-number"></div><div class="field">Name on card<input id="cm" autocomplete="cc-name"></div><div style="display:flex;gap:12px"><div class="field" style="flex:1">Expiry (MM/YY)<input id="ce" maxlength="5" placeholder="08/29" autocomplete="cc-exp"></div><div class="field" style="flex:1">CVV<input id="cv" type="password" inputmode="numeric" maxlength="4" autocomplete="cc-csc"></div></div><span class="tag">Visa</span><span class="tag">Mastercard</span><span class="tag">RuPay</span><span class="tag">Amex</span>`}
+else{h=`<div class="opts">${(pm==='nb'?BANKS:WALL).map(x=>`<button class="opt${pick===x?' on':''}" data-p="${x}">${x}</button>`).join('')}</div>`}
+$('#pane').innerHTML=h;$('#er').textContent='';$('#pb').textContent=pm==='upi'&&sub==='qr'?'I’ve paid '+inr(amt):'Pay '+inr(amt);
+if($('#pq'))qr($('#pq'),upi,190);
+$('#pane').querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{sub=x.dataset.s;paint()});
+$('#pane').querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{pick=x.dataset.p;paint()});
+if($('#cn'))$('#cn').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim()};
+if($('#ce'))$('#ce').oninput=e=>{let v=e.target.value.replace(/\D/g,'');e.target.value=v.length>2?v.slice(0,2)+'/'+v.slice(2,4):v}};
+document.querySelectorAll('.pm').forEach(x=>x.onclick=()=>{pm=x.dataset.k;pick='';paint()});
+$('#bk').onclick=()=>b.back?b.back():seats(b);
+$('#pb').onclick=()=>{let m='',lab='';
+if(pm==='upi'){if(sub==='id'){const v=($('#vpa').value||'').trim();if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(v))m='Enter a valid UPI ID, like name@bank.';lab='UPI ('+v+')'}else lab='UPI (QR)'}
+else if(pm==='card'){const n=$('#cn').value.replace(/\s/g,''),c=$('#cv').value,[mm,yy]=$('#ce').value.split('/').map(Number),d=new Date(),Y=d.getFullYear()%100,M=d.getMonth()+1;
+if(!luhn(n))m='Enter a valid card number.';else if($('#cm').value.trim().length<2)m='Enter the name on the card.';else if(!(mm>=1&&mm<=12&&(yy>Y||(yy===Y&&mm>=M))))m='Enter a valid expiry date (MM/YY).';else if(!/^\d{3,4}$/.test(c))m='Enter a valid CVV.';lab='Card ending '+n.slice(-4)}
+else{if(!pick)m=pm==='nb'?'Select your bank.':'Select a wallet.';lab=(pm==='nb'?'Net banking: ':'Wallet: ')+pick}
+if(m){$('#er').textContent=m;return}
+$('#pb').disabled=true;$('#pb').textContent='Processing payment…';
+setTimeout(()=>{bk.status='Confirmed';bk.pay=lab;bookings.unshift(bk);save();ticket(bk,b)},pm==='upi'&&sub==='qr'?2200:1400)};
+paint()}
+function homeOld(){nav('home');
+app.innerHTML=`<div class="hero"><div class="wrap"><h1>Book your next bus trip in a minute</h1><p>Compare buses, pick your seat and get your ticket for 11 cities across South and West India.</p>
+<form class="search" id="sf"><label>From<select id="f">${opts(q.from)}</select></label><label>To<select id="t">${opts(q.to)}</select></label><label>Travel date<input type="date" id="d" value="${q.date}" min="${today()}"></label><label>Passengers<select id="p"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><button class="btn" type="submit">Search buses</button></form></div>${heroBus()}</div>
+<div class="wrap"><section><h2>Popular routes</h2><p class="sub">Lowest fares per seat on trending routes.</p><div class="routes">${POP.map(([a,b])=>`<button class="route" data-a="${a}" data-b="${b}"><div>${a} to ${b}<span>${hm(Math.round(km(a,b)/50*60))} · ${km(a,b)} km</span></div><div><span>from</span><strong>${inr(fare(a,b,.8))}</strong></div></button>`).join('')}</div></section>
+<section><h2>Destinations worth the ride</h2><p class="sub">Pick a city to see what to do and the buses that go there.</p><div class="grid">${names.slice(0,8).map(dcard).join('')}</div></section>
+<section><h2>Why travel with BUSGO</h2><div class="perks"><div class="perk"><h3>Choose your own seat</h3><p>See the live seat map and pick window or aisle before you pay.</p></div><div class="perk"><h3>Clear fares</h3><p>The price you see includes the base fare and taxes.</p></div><div class="perk"><h3>Free cancellation</h3><p>Cancel from My bookings up to 6 hours before departure.</p></div><div class="perk"><h3>Verified operators</h3><p>Six rated operators across AC, sleeper and Volvo coaches.</p></div></div></section></div>`;
+$('#sf').onsubmit=e=>{e.preventDefault();q={from:$('#f').value,to:$('#t').value,date:$('#d').value||today(),pax:+$('#p').value};results()};
+bindCards()}
+const dcard=n=>`<div class="dest" data-n="${n}" tabindex="0" role="button" aria-label="${n}">${art(n)}<div><h3>${n}</h3><p>${C[n][5].split(':')[0].split('.')[0]}.</p></div></div>`;
+function bindCards(){document.querySelectorAll('.dest').forEach(c=>{c.onclick=()=>detail(c.dataset.n);c.onkeydown=e=>{if(e.key==='Enter')detail(c.dataset.n)}});document.querySelectorAll('.route').forEach(r=>r.onclick=()=>{q={from:r.dataset.a,to:r.dataset.b,date:today(),pax:6};results()})}
+function destinations(){nav('destinations');app.innerHTML=`<div class="wrap"><section><h2>Destinations</h2><p class="sub">All 34 cities on the BUSGO network, with places to see.</p><div class="grid">${names.map(dcard).join('')}</div></section></div>`;bindCards()}
+function detail(n){nav('destinations');const o=names.filter(x=>x!==n);
+app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ All destinations</button><div class="dhero">${art(n,800,300)}</div><h2>${n}</h2><p class="sub">${C[n][5]}</p><h3>Top places to visit</h3><div class="dgrid">${C[n][6].split('|').map(p=>`<div><h3>${p}</h3><p>Popular with visitors; allow 2 to 3 hours.</p></div>`).join('')}</div>
+<h3 style="margin:22px 0 10px">Buses to ${n}</h3><div class="routes">${o.slice(0,6).map(a=>`<button class="route" data-a="${a}" data-b="${n}"><div>${a} to ${n}<span>${hm(Math.round(km(a,n)/50*60))} · ${km(a,n)} km</span></div><div><span>from</span><strong>${inr(fare(a,n,.8))}</strong></div></button>`).join('')}</div></div>`;
+$('#bk').onclick=()=>go('destinations');bindCards();window.scrollTo(0,0)}
+function results(){MODE=q.mode||'bus';go('home')}
+function resultsOld(){nav('');if(q.from===q.to){q.to=names.find(x=>x!==q.from)}if(q.mode&&q.mode!=='bus')return resultsX();
+const list=buses(q.from,q.to,q.date);
+app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ Change search</button><h2>${q.from} to ${q.to}</h2><p class="sub">${fmtD(q.date)} · ${km(q.from,q.to)} km · ${list.length} buses found</p>${list.map(b=>`<div class="bus"><div><h3>${b.op}</h3><span class="tag">${b.type}</span><span class="tag">★ ${b.rating}</span></div><div class="times"><div>${b.dep}<small>${q.from}</small></div><div class="line"><i>${hm(b.dur)}</i></div><div>${b.arr}<small>${q.to}${b.next?' (+1 day)':''}</small></div></div><div class="price"><b>${inr(b.fare)}</b><span>${b.left} seats left</span><button class="btn sec" data-i="${b.id}">Select seats</button></div></div>`).join('')}</div>`;
+$('#bk').onclick=()=>go('home');app.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>seats(list[+x.dataset.i]))}
+function seats(b){window.scrollTo(0,0);const taken=takenFor(b.key),sel=new Set();
+let rows='';for(let r=1;r<=9;r++){rows+='<div class="row">'+['A','B','_','C','D'].map(c=>c==='_'?'<span></span>':`<button class="seat${taken.has(r+c)?' taken':''}" data-s="${r}${c}" ${taken.has(r+c)?'disabled':''} aria-label="Seat ${r}${c}">${r}${c}</button>`).join('')+'</div>'}
+app.innerHTML=`<div class="wrap"><button class="back" id="bk">‹ Back to buses</button><h2>${b.op}: ${q.from} to ${q.to}</h2><p class="sub">${b.type} · departs ${b.dep} on ${fmtD(q.date)}</p><div class="book"><div class="panel"><h3>Pick your seats</h3><div class="deck">${rows}</div><div class="legend"><span>▢ Available</span><span>■ Selected</span><span>▩ Booked</span></div></div>
+<div class="panel"><h3 style="margin-bottom:12px">Passenger details</h3><div class="field">Full name<input id="nm" autocomplete="name" placeholder="As on your ID"></div><div class="field">Mobile number<input id="ph" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div>
+<div class="sum"><span>Seats</span><b id="ss">None selected</b></div><div class="sum"><span>Fare per seat</span><b>${inr(b.fare)}</b></div><div class="sum"><span>Total</span><b id="tt">${inr(0)}</b></div><div class="err" id="er"></div><button class="btn" id="cf" style="width:100%">Confirm booking</button></div></div></div>`;
+$('#bk').onclick=results;
+const up=()=>{const a=[...sel];$('#ss').textContent=a.length?a.join(', '):'None selected';$('#tt').textContent=inr(a.length*b.fare)};
+app.querySelectorAll('.seat:not(.taken)').forEach(s=>s.onclick=()=>{const k=s.dataset.s;if(sel.has(k)){sel.delete(k);s.classList.remove('sel')}else if(sel.size<(q.pax||6)){sel.add(k);s.classList.add('sel')}else $('#er').textContent='Seat limit reached for '+(q.pax||6)+' passenger(s). Change passengers on the home page to add more.';up()});
+$('#cf').onclick=()=>{const n=$('#nm').value.trim(),p=$('#ph').value.trim();let m='';
+if(!sel.size)m='Select at least one seat.';else if(n.length<2)m='Enter the passenger’s full name.';else if(!/^[6-9]\d{9}$/.test(p))m='Enter a valid 10-digit mobile number.';
+if(m){$('#er').textContent=m;return}
+const bk={id:'BG'+String(Math.floor(Math.random()*1e8)).padStart(8,'0'),key:b.key,from:q.from,to:q.to,date:q.date,bus:b.op,time:b.dep,seats:[...sel],name:n,total:sel.size*b.fare,status:'Confirmed',phone:p};if(!user){pending={bk,b};authMsg='Log in to continue with your booking.';go('login');return}pay(bk,b)}}
+function ticket(k,b){window.scrollTo(0,0);app.innerHTML=`<div class="wrap" style="padding-top:28px"><div class="ticket"><div class="top"><small>Booking confirmed</small><h2 style="margin-top:4px">${k.from} to ${k.to}</h2></div><div class="body"><div class="sum"><span>Booking ID</span><b>${k.id}</b></div><div class="sum"><span>Passenger</span><b>${k.name}</b></div><div class="sum"><span>Service</span><b>${k.bus}</b></div><div class="sum"><span>Date and time</span><b>${fmtD(k.date)}, ${k.time}</b></div><div class="sum"><span>Seats</span><b>${k.seats.join(', ')}</b></div><div class="sum"><span>Total paid</span><b>${inr(k.total)}</b></div><div class="sum"><span>Payment</span><b>${k.pay||'Paid'}</b></div><div style="text-align:center;margin:14px 0"><div id="tq"></div></div><p class="sub" style="margin:0 0 14px">Show this QR code or your booking ID at the boarding point 15 minutes before departure.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="mb">View my bookings</button><button class="btn ghost" id="hm">Book another trip</button></div></div></div></div>`;$('#mb').onclick=()=>go('bookings');$('#hm').onclick=()=>go('home');qr($('#tq'),'BUSGO|'+k.id+'|'+k.from+'-'+k.to+'|'+k.date+' '+k.time+'|Seats '+k.seats.join(','),150)}
+function myBookings(){nav('bookings');app.innerHTML=`<div class="wrap"><section><h2>My bookings</h2><p class="sub">${bookings.length} trips on this device.</p><div id="bl">${bookings.map(b=>`<div class="bk"><div><h3>${{train:'🚆',flight:'✈️',metro:'🚇',package:'🏝️'}[b.mode]||'🚌'} ${b.from} to ${b.to}</h3><div class="sub" style="margin:2px 0">${fmtD(b.date)}, ${b.time} · ${b.bus}<br>Seats ${b.seats.join(', ')} · ${b.name} · ${b.id}</div></div><div style="text-align:right"><span class="pill${b.status==='Cancelled'?' x':''}">${b.status}</span><div style="font:800 18px Sora;margin:6px 0">${inr(b.total)}</div>${b.status==='Confirmed'?`<button class="btn ghost" data-c="${b.id}">Cancel booking</button>`:''}</div></div>`).join('')}</div></section></div>`;
+app.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const b=bookings.find(y=>y.id===x.dataset.c);b.status='Cancelled';save();myBookings()})}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#home-logo').onclick=()=>go('home');
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))show(v)});
+hdr();show(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home');
+</script>
+</body>
+</html>
